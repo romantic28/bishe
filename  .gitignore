@@ -1,7 +1,12 @@
-target/
-*.jar
+# 忽略所有target编译目录
+**/target/
+
+# 忽略视频文件
 *.mp4
 *.avi
 *.mov
 *.zip
 *.rar
+
+# 忽略jar包
+*.jar
