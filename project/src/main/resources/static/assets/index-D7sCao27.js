@@ -1,0 +1,1 @@
+import{G as o,as as r,R as a,a0 as t,o as s,y as l,cw as p,a5 as n}from"./index-BXnLz_p0.js";const u=o({to:{type:r([String,Object]),required:!0},disabled:Boolean});var d=a({__name:"teleport",props:u,setup(i){return(e,c)=>e.disabled?t(e.$slots,"default",{key:0}):(s(),l(p,{key:1,to:e.to},[t(e.$slots,"default")],8,["to"]))}}),_=d;const y=n(_);export{y as E,u as t};

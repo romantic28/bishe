@@ -1,0 +1,1 @@
+import{b0 as t}from"./index-CxciHEii.js";function n(r){return t.post("/user/register",r)}function u(r){return t.post("/user/login",r)}function o(){return t.get("/user/state")}function s(){return t.get("/user/quit")}function i(r){return t.post("/user/change_password",r)}function f(r){return t.post("/user/forget_password",r)}export{i as a,n as e,f as g,o as n,u as o,s as u};

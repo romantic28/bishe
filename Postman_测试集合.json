@@ -1,0 +1,427 @@
+{
+  "info": {
+    "name": "教学资源管理系统 - API测试集合",
+    "description": "完整的教学资源管理系统接口测试集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. 教师登录获取Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"teacher001\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5003/user/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5003",
+          "path": ["user", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. 获取课程列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-auth-token",
+            "value": "{{teacher_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5003/api/course_information/get_list?teacher_user=5&examine_state=已通过&page=1&limit=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5003",
+          "path": ["api", "course_information", "get_list"],
+          "query": [
+            {
+              "key": "teacher_user",
+              "value": "5"
+            },
+            {
+              "key": "examine_state",
+              "value": "已通过"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. 获取章节列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-auth-token",
+            "value": "{{teacher_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5003/api/course_chapter/get_list?course_information_id=1&page=1&limit=20",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5003",
+          "path": ["api", "course_chapter", "get_list"],
+          "query": [
+            {
+              "key": "course_information_id",
+              "value": "1"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. 上传资源文件",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-auth-token",
+            "value": "{{teacher_token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5003/api/teaching_resources/upload",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5003",
+          "path": ["api", "teaching_resources", "upload"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. 新增教学资源（保存为草稿）",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-auth-token",
+            "value": "{{teacher_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"chapter_id\": 1,\n  \"course_information_id\": 1,\n  \"resource_title\": \"Java基础概念讲解\",\n  \"resource_type\": \"video\",\n  \"resource_file\": \"/api/upload/teaching_resources/test_video.mp4\",\n  \"resource_description\": \"详细讲解Java的基本概念和语法\",\n  \"resource_order\": 1,\n  \"duration\": 1200,\n  \"file_size\": 1024000\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5003/api/teaching_resources/add",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5003",
+          "path": ["api", "teaching_resources", "add"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. 获取资源详情",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-auth-token",
+            "value": "{{teacher_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5003/api/teaching_resources/get_obj?teaching_resources_id=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5003",
+          "path": ["api", "teaching_resources", "get_obj"],
+          "query": [
+            {
+              "key": "teaching_resources_id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. 修改教学资源（编辑草稿）",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-auth-token",
+            "value": "{{teacher_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resource_title\": \"Java基础概念讲解（修订版）\",\n  \"resource_description\": \"更新的描述内容\",\n  \"duration\": 1500\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5003/api/teaching_resources/set?teaching_resources_id=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5003",
+          "path": ["api", "teaching_resources", "set"],
+          "query": [
+            {
+              "key": "teaching_resources_id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "8. 发布教学资源",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-auth-token",
+            "value": "{{teacher_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"is_public\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5003/api/teaching_resources/publish?teaching_resources_id=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5003",
+          "path": ["api", "teaching_resources", "publish"],
+          "query": [
+            {
+              "key": "teaching_resources_id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "9. 撤回发布",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-auth-token",
+            "value": "{{teacher_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"is_public\": 0\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5003/api/teaching_resources/unpublish?teaching_resources_id=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5003",
+          "path": ["api", "teaching_resources", "unpublish"],
+          "query": [
+            {
+              "key": "teaching_resources_id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10. 获取教师的资源列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-auth-token",
+            "value": "{{teacher_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5003/api/teaching_resources/get_list?teacher_user_id=5&status=draft&page=1&limit=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5003",
+          "path": ["api", "teaching_resources", "get_list"],
+          "query": [
+            {
+              "key": "teacher_user_id",
+              "value": "5"
+            },
+            {
+              "key": "status",
+              "value": "draft"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "11. 学生查看已发布资源列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-auth-token",
+            "value": "{{student_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5003/api/teaching_resources/get_published_list?course_information_id=1&page=1&limit=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5003",
+          "path": ["api", "teaching_resources", "get_published_list"],
+          "query": [
+            {
+              "key": "course_information_id",
+              "value": "1"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "12. 增加点击数",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-auth-token",
+            "value": "{{student_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5003/api/teaching_resources/add_hits?teaching_resources_id=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5003",
+          "path": ["api", "teaching_resources", "add_hits"],
+          "query": [
+            {
+              "key": "teaching_resources_id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "13. 删除教学资源",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-auth-token",
+            "value": "{{teacher_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5003/api/teaching_resources/del?teaching_resources_id=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5003",
+          "path": ["api", "teaching_resources", "del"],
+          "query": [
+            {
+              "key": "teaching_resources_id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "teacher_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "student_token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

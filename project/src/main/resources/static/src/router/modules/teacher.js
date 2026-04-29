@@ -1,0 +1,123 @@
+export default [
+  {
+    path: '/teacher',
+    component: () => import('@/layouts/TeacherLayout.vue'),
+    redirect: '/teacher/dashboard',
+    children: [
+      {
+        path: 'dashboard',
+        name: 'TeacherDashboard',
+        component: () => import('@/views/teacher/DashboardView.vue'),
+        meta: { title: '工作台' },
+      },
+      {
+        path: 'courses',
+        name: 'TeacherCourses',
+        component: () => import('@/views/teacher/CoursesView.vue'),
+        meta: { title: '我的课程' },
+      },
+      {
+        path: 'courses/create',
+        name: 'CourseCreate',
+        component: () => import('@/views/teacher/CourseCreateView.vue'),
+        meta: { title: '创建课程' },
+      },
+      {
+        path: 'courses/:id/edit',
+        name: 'CourseEdit',
+        component: () => import('@/views/teacher/CourseCreateView.vue'),
+        meta: { title: '编辑课程' },
+      },
+      {
+        path: 'courses/:id/students',
+        name: 'CourseStudents',
+        component: () => import('@/views/teacher/CourseStudentsView.vue'),
+        meta: { title: '课程学生' },
+      },
+      {
+        path: 'subjects',
+        name: 'Subjects',
+        component: () => import('@/views/teacher/SubjectsView.vue'),
+        meta: { title: '科目管理' },
+      },
+      {
+        path: 'question-bank',
+        name: 'QuestionBank',
+        component: () => import('@/views/teacher/QuestionBankView.vue'),
+        meta: { title: '题库管理' },
+      },
+      {
+        path: 'exams',
+        name: 'TeacherExams',
+        component: () => import('@/views/teacher/ExamsView.vue'),
+        meta: { title: '试卷管理' },
+      },
+      {
+        path: 'exams/create',
+        name: 'ExamCreate',
+        component: () => import('@/views/teacher/ExamCreateView.vue'),
+        meta: { title: '创建试卷' },
+      },
+      {
+        path: 'exams/:id/edit',
+        name: 'ExamEdit',
+        component: () => import('@/views/teacher/ExamCreateView.vue'),
+        meta: { title: '编辑试卷' },
+      },
+      {
+        path: 'exams/:id',
+        name: 'TeacherExamDetail',
+        component: () => import('@/views/teacher/ExamDetailView.vue'),
+        meta: { title: '试卷详情' },
+      },
+      {
+        path: 'exams/:id/submissions',
+        name: 'Submissions',
+        component: () => import('@/views/teacher/SubmissionsView.vue'),
+        meta: { title: '答卷列表' },
+      },
+      {
+        path: 'grading',
+        name: 'TeacherGrading',
+        component: () => import('@/views/teacher/GradingView.vue'),
+        meta: { title: '答卷批改' },
+      },
+      {
+        path: 'exams/:id/submissions/:answerId/grade',
+        name: 'GradeAnswer',
+        component: () => import('@/views/teacher/GradeView.vue'),
+        meta: { title: '批改答卷' },
+      },
+      {
+        path: 'assignments',
+        name: 'TeacherAssignments',
+        component: () => import('@/views/teacher/AssignmentsView.vue'),
+        meta: { title: '作业管理' },
+      },
+      {
+        path: 'grade-assignment/:id',
+        name: 'GradeAssignment',
+        component: () => import('@/views/teacher/GradeAssignmentView.vue'),
+        meta: { title: '作业评分' },
+      },
+      {
+        path: 'resources',
+        name: 'Resources',
+        component: () => import('@/views/teacher/ResourcesView.vue'),
+        meta: { title: '教学资源' },
+      },
+      {
+        path: 'analytics',
+        name: 'TeacherAnalytics',
+        component: () => import('@/views/teacher/AnalyticsView.vue'),
+        meta: { title: '教学分析' },
+      },
+      {
+        path: 'profile',
+        name: 'TeacherProfile',
+        component: () => import('@/views/teacher/ProfileView.vue'),
+        meta: { title: '个人信息' },
+      },
+    ],
+  },
+]
