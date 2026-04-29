@@ -1,0 +1,1 @@
+import{b0 as t}from"./index-BXnLz_p0.js";function e(r){return t.post("/user/register",r)}function o(r){return t.post("/user/login",r)}function n(){return t.get("/user/state")}function u(){return t.get("/user/quit")}function a(r){return t.post("/user/change_password",r)}function g(r){return t.post("/user/forget_password",r)}export{u as a,a as c,g as f,n as g,o as l,e as r};

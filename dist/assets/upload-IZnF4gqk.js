@@ -1,0 +1,1 @@
+import{b0 as e}from"./index-BXnLz_p0.js";function r(o,t="upload"){const a=new FormData;return a.append("file",o),e.post(`/api/${t}/upload`,a,{headers:{"Content-Type":"multipart/form-data"}})}export{r as u};

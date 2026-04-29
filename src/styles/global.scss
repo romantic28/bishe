@@ -1,0 +1,55 @@
+// ===== CSS 变量 =====
+:root {
+  --primary: #3b5bdb;
+  --primary-light: #748ffc;
+  --primary-dark: #2f4ac1;
+  --accent: #f59f00;
+  --success: #2f9e44;
+  --danger: #e03131;
+  --warning: #f59f00;
+  --text-primary: #1a1a2e;
+  --text-secondary: #495057;
+  --text-muted: #868e96;
+  --bg-base: #f8f9fa;
+  --bg-card: #ffffff;
+  --border-color: #dee2e6;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --transition: all 0.25s ease;
+}
+
+// ===== 滚动条美化 =====
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+  &:hover { background: #a8a8a8; }
+}
+
+// ===== 全局工具类 =====
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-col { display: flex; flex-direction: column; }
+.gap-1 { gap: 4px; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+.text-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cursor-pointer { cursor: pointer; }
+
+// ===== NProgress 颜色覆盖 =====
+#nprogress .bar {
+  background: var(--primary) !important;
+  height: 3px !important;
+}
