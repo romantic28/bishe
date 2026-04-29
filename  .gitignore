@@ -1,0 +1,7 @@
+target/
+*.jar
+*.mp4
+*.avi
+*.mov
+*.zip
+*.rar
