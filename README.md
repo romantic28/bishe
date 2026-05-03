@@ -1,4 +1,4 @@
-效果演示图
+前端效果演示图；本分支主要是后端接口设计
 <img width="784" height="596" alt="image" src="https://github.com/user-attachments/assets/3eacbb96-567c-4c57-86ae-a71f071e4464" />
 <img width="909" height="486" alt="image" src="https://github.com/user-attachments/assets/7f3dad31-d8d4-4758-8dc3-d7803ec9b6b8" />
 <img width="909" height="519" alt="image" src="https://github.com/user-attachments/assets/fd84171b-c1e6-436a-9105-9d97096176fb" />
